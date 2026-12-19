@@ -18,7 +18,18 @@ TEXT = (
 )
 
 
+def check_steps(text):
+    # Three moves only: lift clean rice, let bread drink
+    # the smoke, fluff before the grains stick together.
+    lines = text.strip().splitlines()
+    assert lines[0].startswith("1.")
+    assert "bread" in lines[1]
+    assert lines[2].startswith("3.")
+    return text
+
+
 def main():
+    check_steps(TEXT)
     assert len(TEXT.strip().splitlines()) == 3, TEXT
     out = os.environ.get("OUTPUT_DIR", "/output")
     os.makedirs(out, exist_ok=True)
